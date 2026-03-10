@@ -1,9 +1,4 @@
-## About XXX
-- What's this?
-
-## Installation
-- Install with [Composer](https://getcomposer.org/)
-  - `composer require ext/xxxx`
+## ThinkPHP Project Templates
 
 ## Features
 -

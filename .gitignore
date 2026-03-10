@@ -2,15 +2,22 @@
 /.idea
 /.fleet
 /.vscode
+/.setthings
+/.buildpath
+/.project
 
 *.DS_Store
+*.log
 .env
 storage/*.key
 Homestead.yaml
 Homestead.json
+Thumbs.db
 /.vagrant
 
 /logs
+/dist
+/dists
 
 # PHP
 
@@ -28,7 +35,7 @@ Homestead.json
 .phpunit.cache
 .phpunit.result.cache
 
-/composer.lock
+# /composer.lock
 
 # Code sniffer
 .php_cs

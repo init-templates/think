@@ -1,11 +1,12 @@
 {
-  "name": "ext/dev-template-php",
+  "name": "ext/dev-template-think",
   "description": "PHP Project Template",
-  "type": "library",
+  "type": "project",
   "license": "MIT",
-  "homepage": "https://github.com/php-exts/ext",
+  "homepage": "https://github.com/init-templates/think",
   "keywords": [
     "php",
+    "think",
     "project",
     "template"
   ],
@@ -18,18 +19,31 @@
     }
   ],
   "require": {
-    "php": ">=8.2"
+    "php": ">=8.3",
+    "aws/aws-sdk-php": "^3.372",
+    "guzzlehttp/guzzle": "^7.10",
+    "monolog/monolog": "^3.10",
+    "revolt/event-loop": "^1.0",
+    "symfony/uid": "^7.4",
+    "topthink/framework": "^8.0",
+    "topthink/think-filesystem": "^3.0",
+    "topthink/think-orm": "^4.0"
   },
   "require-dev": {
     "mockery/mockery": "^1.6",
     "phpunit/phpunit": "^10.2.4",
     "phpstan/phpstan": "^1.10.18",
     "symfony/var-dumper": "^6.3.5",
-    "vimeo/psalm": "^5.10.0"
+    "vimeo/psalm": "^5.10.0",
+    "topthink/think-dumper": "^1.0",
+    "topthink/think-trace": "^2.0"
   },
   "autoload": {
     "psr-4": {
-      "Zeus\\": "src/"
+      "app\\": "app"
+    },
+    "psr-0": {
+      "": "extend/"
     },
     "files": []
   },
@@ -37,7 +51,11 @@
     "test": "phpunit --colors",
     "psalm": "psalm --show-info=true --no-cache",
     "psalm-fix": "psalm --no-cache --alter --issues=MissingReturnType,MissingParamType",
-	"phpstan": "vendor/bin/phpstan analyze src/ --memory-limit 512M --level 9"
+    "phpstan": "vendor/bin/phpstan analyze src/ --memory-limit 512M --level 9",
+    "post-autoload-dump": [
+      "@php think service:discover",
+      "@php think vendor:publish"
+    ]
   },
   "scripts-descriptions": {
     "test": "Run all tests."
